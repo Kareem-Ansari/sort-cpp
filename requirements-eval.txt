@@ -1,4 +1,6 @@
-# Only needed for scoring (eval/run_trackeval.py). The tracker itself is C++.
+# Only needed for scoring (eval/run_trackeval.py) and for the comparison with
+# the reference (scripts/compare_with_reference.py). The tracker itself is C++.
 numpy
 scipy
 trackeval @ git+https://github.com/JonathonLuiten/TrackEval
+filterpy

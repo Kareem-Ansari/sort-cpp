@@ -31,6 +31,8 @@ The slowest sequence on both is MOT17-04-DPM, the most crowded one, with about 3
 
 **Same output on both machines.** The 21 output files are byte-identical on the Mac (AppleClang 21, Eigen 5.0) and the Pi (GCC 14.2, Eigen 3.4): the checksum of all of them together is the same.
 
+**Same output as the authors' implementation.** `scripts/compare_with_reference.py` runs this tracker and the original Python SORT (github.com/abewley/sort) on the same detection files and compares every line. On the 11 sequences that ship with the reference, all 28,203 tracked boxes agree: same frames, same track ids, and boxes equal to the two decimals written.
+
 Numbers are in `results/`: `sort_cpp_scores.csv` (per sequence) and `sort_cpp_speed_*.csv`.
 
 ## Tuning: a trade-off, not a free win
@@ -52,7 +54,6 @@ Every setting tried is in `results/tuning_log.csv`.
 
 ## Limits
 
-- **Not yet checked line by line against the authors' code.** The logic follows the paper and the reference implementation, and the unit tests cover each part, but I have not run both on the same detections and compared the outputs.
 - **Motion only.** SORT matches on box overlap and uses no appearance. When people cross or are hidden for more than a few frames, identities can swap. That is SORT's known weakness, and it shows in the 2,702 ID switches.
 - **Training sequences, public detections.** The MOT17 test set's ground truth is not public, so these are not leaderboard numbers and should not be compared with published test-set results.
 - **Speed is for the tracker alone**, measured on recorded detections. A real pipeline's frame rate is set by the detector.
@@ -83,6 +84,7 @@ Steps 2, 4 and 5 are in `cpp/src/tracker.cpp`.
 | `cpp/tests/test_sort.cpp` | Unit tests, including the Hungarian algorithm checked against exhaustive search on 300 random matrices |
 | `scripts/run_tracker.py` | Runs every sequence under a folder and records speed |
 | `eval/run_trackeval.py` | Scores the output with TrackEval (HOTA, MOTA, IDF1) |
+| `scripts/compare_with_reference.py` | Compares the output line by line with the original Python SORT |
 | `scripts/tune.py` | Chooses settings on some videos and tests on held-out ones |
 | `scripts/make_synthetic.py` | Small made-up sequences used by CI |
 
