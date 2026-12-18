@@ -1,0 +1,8 @@
+{
+  "max_age": 8,
+  "min_hits": 1,
+  "iou": 0.2,
+  "min_conf": {
+    "FRCNN": 0.736
+  }
+}
