@@ -1,0 +1,9 @@
+cpp/build/
+data/
+eval/work/
+eval/tune_tracks/
+results/tracks/
+third_party/
+.venv/
+__pycache__/
+.DS_Store

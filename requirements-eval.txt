@@ -1,0 +1,4 @@
+# Only needed for scoring (eval/run_trackeval.py). The tracker itself is C++.
+numpy
+scipy
+trackeval @ git+https://github.com/JonathonLuiten/TrackEval

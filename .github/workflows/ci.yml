@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Eigen
+        run: sudo apt-get update && sudo apt-get install -y libeigen3-dev
+      - name: Build and run unit tests
+        run: bash scripts/build.sh
+      - name: Track synthetic sequences and score them
+        run: |
+          python3 -m pip install -r requirements-eval.txt
+          python3 scripts/make_synthetic.py
+          python3 scripts/run_tracker.py data/SYN/train --name ci --device ci
+          python3 eval/run_trackeval.py data/SYN/train --name ci --benchmark SYN --min-mota 60
